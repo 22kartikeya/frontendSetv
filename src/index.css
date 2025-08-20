@@ -1,0 +1,119 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 210 33% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 33% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 33% 15%;
+
+    --primary: 210 66% 24%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 273 33% 44%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 210 20% 45%;
+
+    --accent: 195 100% 42%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 210 66% 24%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 210 66% 24%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 210 66% 34%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 273 33% 44%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 210 66% 34%;
+    --sidebar-ring: 210 66% 24%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .dna-helix {
+    position: relative;
+    height: 300px;
+    width: 100px;
+    margin: 0 auto;
+  }
+
+  .dna-strand {
+    position: absolute;
+    width: 20px;
+    height: 300px;
+    left: 40px;
+    animation: rotate 4s linear infinite;
+  }
+
+  .dna-strand-1 {
+    animation-delay: 0s;
+  }
+
+  .dna-strand-2 {
+    animation-delay: 2s;
+  }
+
+  .dna-base {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .dna-base-a { background-color: #FF5733; }
+  .dna-base-t { background-color: #33FF57; }
+  .dna-base-g { background-color: #3357FF; }
+  .dna-base-c { background-color: #F033FF; }
+
+  @keyframes rotate {
+    0% { transform: rotateY(0deg) translateX(0); }
+    50% { transform: rotateY(180deg) translateX(-20px); }
+    100% { transform: rotateY(360deg) translateX(0); }
+  }
+
+  .molecular-bg {
+    background-image: radial-gradient(circle at 1px 1px, rgba(106, 76, 147, 0.1) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  .helix-card {
+    @apply relative overflow-hidden;
+  }
+
+  .helix-card::before {
+    content: '';
+    @apply absolute -top-20 -right-20 w-40 h-40 bg-genomics-secondary/20 rounded-full blur-2xl;
+    z-index: 0;
+  }
+
+  .helix-card::after {
+    content: '';
+    @apply absolute -bottom-20 -left-20 w-40 h-40 bg-genomics-accent/20 rounded-full blur-2xl;
+    z-index: 0;
+  }
+}
